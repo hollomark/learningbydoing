@@ -181,6 +181,7 @@
       subject: meta.tantargy || 'egyeb',
       subjectName: meta.tantargy_nev || meta.tantargy || 'Egyéb',
       number: parseInt(meta.tetel, 10) || 0,
+      series: (meta.tetelsor || '').trim(),
       title: meta.cim || file.path,
       source: meta.forras || '',
       summary: parseSummary(s.summary || []),
@@ -204,11 +205,11 @@
         subjects[t.subject] = { id: t.subject, name: t.subjectName, topics: [] };
         order.push(t.subject);
       }
-      t.id = t.subject + ':' + t.number + ':' + t.path;
+      t.id = t.subject + ':' + t.series + t.number + ':' + t.path;
       subjects[t.subject].topics.push(t);
     });
     order.forEach(function (k) {
-      subjects[k].topics.sort(function (a, b) { return a.number - b.number; });
+      subjects[k].topics.sort(function (a, b) { return a.series.localeCompare(b.series) || a.number - b.number; });
     });
     return order.map(function (k) { return subjects[k]; });
   }

@@ -17,7 +17,9 @@ Nyisd meg az `index.html`-t böngészőben (dupla kattintás) – szerver nem ke
 | 🔢 Sorrend | Elemek kattintása a helyes sorrendben |
 | 🧩 Találós kérdés | A fogalom beírása (betűszám-segítséggel) |
 
-Játszhatsz egy tételből, több kijelölt tételből vagy az összesből; választhatsz egy játéktípust vagy **Vegyes** módot. Minden témakörhöz van **Összefoglaló** is.
+Tantárgyak: Európai uniós jog (22 tétel), Polgári eljárásjog I. (8 témakör), Polgári jog I. (A és B tételsor, 40 tétel).
+
+Játszhatsz egy tételből, több kijelölt tételből, egy teljes tételsorból vagy az összesből; választhatsz egy játéktípust vagy **Vegyes** módot. Minden témakörhöz van **Összefoglaló** is.
 
 ## Villanykörte (segítség)
 

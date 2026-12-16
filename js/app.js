@@ -24,7 +24,8 @@
     riddle:    { label: 'Találós kérdés',    ico: '🧩', desc: 'Találd ki a fogalmat' }
   };
   var TYPE_ORDER = ['quiz', 'truefalse', 'matching', 'cloze', 'ordering', 'riddle'];
-  var SUBJECT_ICONS = { 'eu-jog': '🇪🇺', 'polgari-eljarasjog': '⚖️' };
+  var SUBJECT_ICONS = { 'eu-jog': '🇪🇺', 'polgari-eljarasjog': '⚖️', 'polgari-jog': '📜' };
+  var TEMAKOR_SUBJECTS = { 'polgari-eljarasjog': true }; // ezeknél "témakör", máshol "tétel"
 
   var BULB_SVG =
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="glass" d="M12 2a7 7 0 0 0-4.2 12.6c.7.5 1.2 1.4 1.2 2.3V18h6v-1.1c0-.9.5-1.8 1.2-2.3A7 7 0 0 0 12 2z"/>' +
@@ -79,7 +80,8 @@
   var library = window.LbdParser.buildLibrary(window.TANANYAG_MD || []);
   function findSubject(id) { return library.filter(function (s) { return s.id === id; })[0]; }
   function topicLabel(t) {
-    return t.subject === 'eu-jog' ? t.number + '. tétel' : t.number + '. témakör';
+    if (TEMAKOR_SUBJECTS[t.subject]) return t.number + '. témakör';
+    return (t.series ? t.series + '/' : '') + t.number + '. tétel';
   }
 
   // ---------------------------------------------------------------- feladatgenerálás
@@ -196,7 +198,7 @@
       html += '<button class="subject" data-action="subject" data-id="' + esc(s.id) + '">' +
         '<div class="icon">' + (SUBJECT_ICONS[s.id] || '📘') + '</div>' +
         '<h3>' + esc(s.name) + '</h3>' +
-        '<p>' + s.topics.length + ' ' + (s.id === 'eu-jog' ? 'tétel' : 'témakör') + ' · ' + total + ' feladat</p></button>';
+        '<p>' + s.topics.length + ' ' + (TEMAKOR_SUBJECTS[s.id] ? 'témakör' : 'tétel') + ' · ' + total + ' feladat</p></button>';
     });
     html += '</div><div class="howto">' +
       '<div class="card"><b>❓ ⚖️ 🔗 ✏️ 🔢 🧩</b>Kvíz, igaz-hamis, párosítás, szövegkiegészítés, sorrend és találós kérdés.</div>' +
@@ -217,10 +219,11 @@
     var sel = selectedTopics();
     var html = '<div class="crumbs"><button data-action="home">Főoldal</button> › ' + esc(s.name) + '</div>' +
       '<h1>' + esc(s.name) + '</h1>' +
-      '<p class="lead">Jelöld ki, melyik ' + (s.id === 'eu-jog' ? 'tételből' : 'témakörből') + ' szeretnél gyakorolni, és válassz játéktípust.</p>';
+      '<p class="lead">Jelöld ki, melyik ' + (TEMAKOR_SUBJECTS[s.id] ? 'témakörből' : 'tételből') + ' szeretnél gyakorolni, és válassz játéktípust.</p>';
 
-    html += '<h2>1. Témakörök</h2><div class="topic-tools">' +
+    html += '<h2>1. ' + (TEMAKOR_SUBJECTS[s.id] ? 'Témakörök' : 'Tételek') + '</h2><div class="topic-tools">' +
       '<button class="btn small" data-action="sel-all">Mindet kijelöl (vegyes)</button>' +
+      seriesButtons(s) +
       '<button class="btn small" data-action="sel-none">Kijelölés törlése</button>' +
       '<span class="muted" style="align-self:center;font-size:14px">' + sel.length + ' kijelölve</span></div><div class="topics">';
     s.topics.forEach(function (t) {
@@ -249,6 +252,15 @@
     html += '</div><button class="btn primary" data-action="start"' + (sel.length && avail ? '' : ' disabled') + '>▶ Játék indítása</button>' +
       '<span class="muted" style="font-size:14px">' + (sel.length ? avail + ' elérhető feladat' : 'Jelölj ki legalább egy témakört!') + '</span></div>';
     app.innerHTML = html;
+  }
+
+  /** Tételsoronként (pl. A, B) egy gyorsválasztó gomb, ha a tantárgyban van tételsor. */
+  function seriesButtons(s) {
+    var seen = [];
+    s.topics.forEach(function (t) { if (t.series && seen.indexOf(t.series) === -1) seen.push(t.series); });
+    return seen.map(function (ser) {
+      return '<button class="btn small" data-action="sel-series" data-series="' + esc(ser) + '">Csak „' + esc(ser) + '” tételsor</button>';
+    }).join('');
   }
 
   function modeButton(key, ico, label, desc, sel, types) {
@@ -736,6 +748,12 @@
     else if (a === 'toggle') { state.selected[id] = el.checked; renderSetup(); }
     else if (a === 'sel-all') { state.subject.topics.forEach(function (t) { state.selected[t.id] = true; }); renderSetup(); }
     else if (a === 'sel-none') { state.selected = {}; renderSetup(); }
+    else if (a === 'sel-series') {
+      var ser = el.getAttribute('data-series');
+      state.selected = {};
+      state.subject.topics.forEach(function (t) { if (t.series === ser) state.selected[t.id] = true; });
+      renderSetup();
+    }
     else if (a === 'mode') {
       var m = el.getAttribute('data-mode');
       state.types = m === 'mixed' ? TYPE_ORDER.slice() : [m];

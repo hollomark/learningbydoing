@@ -9,6 +9,9 @@ Módosítás vagy új fájl után futtasd a gyökérben: `powershell -ExecutionP
 |---|---|---|
 | `eu-jog/` | Európai uniós jog (1–23. tétel) | `1.tétel.docx` … `23.tétel.docx` |
 | `polgari-eljarasjog/` | Polgári eljárásjog I. (60 minimumkérdés, 8 témakörbe csoportosítva) | `Polgari_eljarasjog_I_minimumkerdesek_kidolgozva.docx` |
+| `polgari-jog/` | Polgári jog I. (40 tétel: A/1–20 általános rész és személyek joga, B/1–20 dologi jog és öröklési jog) | `Polgárjog 1/A tételsor/*.docx`, `Polgárjog 1/B tételsor/*.docx` |
+
+Ha egy tantárgynak több tételsora van (pl. A és B), a fejlécben add meg a `tetelsor: A` mezőt is. Ekkor a tétel „A/1. tétel” címkét kap, és a tételválasztóban megjelenik a „Csak „A” tételsor” gomb.
 
 > **Figyelem:** a `15.tétel.docx` tartalma bájtra azonos a `16.tétel.docx`-szel (mindkettő „16. Az Európai Unió Bírósága I.”), ezért a 15. tétel hiányzik. A helyes fájl birtokában készíts `eu-jog/15-tetel.md`-t.
 
