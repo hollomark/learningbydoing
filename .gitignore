@@ -1,0 +1,6 @@
+# Forrásdokumentumok (nem részei a weboldalnak)
+*.docx
+~$*
+
+# Helyi eszközbeállítások
+.claude/

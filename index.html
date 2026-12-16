@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning by Doing – játékos tanulás</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" data-action="home" title="Főoldal">
+      <span class="brand-logo">LbD</span>
+      <span class="brand-text">Learning by Doing</span>
+    </button>
+    <div class="hints" id="hints" aria-live="polite"></div>
+  </header>
+
+  <main id="app" class="container"></main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <span>Tananyag: <code>tananyag/*.md</code> · frissítés után futtasd a <code>build.ps1</code>-et</span>
+    <button class="link" data-action="reset">Haladás törlése</button>
+  </footer>
+
+  <!-- A tananyag (a build.ps1 generálja a tananyag/*.md fájlokból) -->
+  <script src="js/tananyag.js" charset="utf-8"></script>
+  <script src="js/parser.js" charset="utf-8"></script>
+  <script src="js/app.js" charset="utf-8"></script>
+</body>
+</html>
